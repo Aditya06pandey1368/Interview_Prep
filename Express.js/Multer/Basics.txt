@@ -1,0 +1,17 @@
+Multer is an Express middleware that handles file uploads. It processes multipart/form-data requests and makes uploaded file information available in req.file or req.files.
+
+2. Install Multer
+Open your project terminal and run:
+npm install multer
+
+
+Import it into your Express application:
+import multer from 'multer';
+
+
+5. Key interview points
+1. Multer is middleware for handling multipart/form-data.
+2. upload.single() handles one file.
+3. upload.array() handles multiple files.
+4. req.file contains one uploaded file; req.files contains multiple files.
+5. fileFilter and limits help restrict uploads.
