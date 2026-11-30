@@ -15,3 +15,11 @@ import multer from 'multer';
 3. upload.array() handles multiple files.
 4. req.file contains one uploaded file; req.files contains multiple files.
 5. fileFilter and limits help restrict uploads.
+
+
+A. Storage
+
+Multer supports two common storage options:
+Storage	Meaning
+DiskStorage	Stores files on the server's disk
+MemoryStorage	Keeps files in memory as buffers

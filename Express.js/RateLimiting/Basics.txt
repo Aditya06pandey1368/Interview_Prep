@@ -1,0 +1,39 @@
+How does rate limiting work?
+For example, suppose we configure:
+- Time window: 1 minute.
+- Maximum requests: 5.
+- Client: One IP address.
+
+Install the package
+We'll use express-rate-limit, a commonly used Express middleware.
+npm install express-rate-limit
+
+
+Import it:
+import { rateLimit } from 'express-rate-limit';
+
+
+const loginLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 5,
+    message: {
+        message: "Too many login attempts. Try again later."
+    },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
+What does each property mean?
+Property	Meaning
+windowMs	Time period in milliseconds
+limit	Maximum requests allowed
+message	Response after exceeding limit
+standardHeaders	Sends standard rate-limit information in response headers
+legacyHeaders	Controls older rate-limit headers
+
+
+
+Apply middleware to your login API
+app.post('/login', loginLimiter, async (req, res) => {
+    // Your existing login code
+});
