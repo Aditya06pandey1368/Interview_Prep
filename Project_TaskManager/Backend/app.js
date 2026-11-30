@@ -1,23 +1,23 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import 'dotenv/config';
-import authRoutes from './routes/authRoutes';
+import authRoutes from './routes/authRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 
 const app = express();
 app.use(express.json());
 
+// try — Executes code that might fail.
+// catch — Handles the error.
+// throw — Passes an error to the calling function.
+
 async function connectDb(){
-    try {
-        await mongoose.connect(process.env.MONGODB_URI);
-        console.log("MongoDB Connected")
-    } catch (error) {
-        console.log(error);
-    }
+    await mongoose.connect(process.env.MONGODB_URI);
+    console.log("MongoDB Connected")
 }
 
-app.get('/', (req,res)=>{
-    res.send("Task manager API running")
-})
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 
 async function startServer(){
     try {
