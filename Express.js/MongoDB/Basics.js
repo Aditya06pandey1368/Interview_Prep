@@ -50,3 +50,11 @@
 
 //always remove the password from the found user even though that is a hashed password.
 //User.find().select('-password')
+
+
+
+//     user: {
+//       type: mongoose.Schema.Types.ObjectId, // Stores the user's _id
+//       ref: 'User',                          // Must match the model name in User.js
+//       required: true
+//     }
