@@ -15,7 +15,8 @@ const taskSchema = new mongoose.Schema({
     },
     user : {
         type : mongoose.Schema.Types.ObjectId,
-        ref : 'User'
+        ref : 'User', //This connects every task to its owner.
+        required : true
     }
 }, {timestamps : true});
 

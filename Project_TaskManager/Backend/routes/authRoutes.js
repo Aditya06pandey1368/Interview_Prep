@@ -6,6 +6,7 @@ import jwt from 'jsonwebtoken'
 
 const router = express.Router();
 
+
 router.post('/signup', async(req,res)=>{
     const {name, email ,password} = req.body;
     if (
